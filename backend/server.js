@@ -37,10 +37,28 @@ app.use('/api/contact', contactRoutes);
 const createSlug = (title) =>
   title.toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
 
-// Helper: load the 254 calculators from frontend inventory.js
+// Helper: load the 254 calculators from frontend inventory.js (safe for local + cloud)
 const loadMasterCategories = () => {
   try {
-    const inventoryPath = path.resolve('../frontend/src/data/inventory.js');
+    const candidatePaths = [
+      path.resolve('../frontend/src/data/inventory.js'),
+      path.resolve('./src/data/inventory.js'),
+      path.resolve('./inventory.js'),
+    ];
+
+    let inventoryPath = null;
+    for (const p of candidatePaths) {
+      if (fs.existsSync(p)) {
+        inventoryPath = p;
+        break;
+      }
+    }
+
+    if (!inventoryPath) {
+      console.log('ℹ️ inventory.js not available in this environment — skipping auto-seed (using existing MongoDB data).');
+      return [];
+    }
+
     const raw = fs.readFileSync(inventoryPath, 'utf8');
     const match = raw.match(/export const masterCategories\s*=\s*(\[[\s\S]*\]);/);
     if (!match) {
