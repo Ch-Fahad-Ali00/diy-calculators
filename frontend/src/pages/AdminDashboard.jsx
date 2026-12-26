@@ -10,7 +10,7 @@ import UsersTab from '../components/admin/UsersTab';
 import SettingsTab from '../components/admin/SettingsTab';
 import SecurityTab from '../components/admin/SecurityTab';
 
-const API_URL = 'http://localhost:5000/api';
+import { API_URL } from '../config/api';
 
 export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState('overview');

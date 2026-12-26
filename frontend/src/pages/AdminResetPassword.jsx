@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { KeyRound, Mail, Lock, CheckCircle2, AlertCircle } from 'lucide-react';
+import { API_URL } from '../config/api';
 
 export default function AdminResetPassword() {
   const [email, setEmail] = useState('');
@@ -15,7 +16,7 @@ export default function AdminResetPassword() {
     setLoading(true);
 
     try {
-      const res = await fetch('http://localhost:5000/api/auth/reset-password-request', {
+      const res = await fetch(`${API_URL}/auth/reset-password-request`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, newPassword })

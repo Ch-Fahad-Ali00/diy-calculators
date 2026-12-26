@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { API_URL } from '../config/api';
 
 export default function ArticleSection() {
   const [articles, setArticles] = useState([]);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/articles')
+    fetch(`${API_URL}/articles`)
       .then(res => res.json())
       .then(data => {
         if (Array.isArray(data) && data.length > 0) {
@@ -29,14 +30,14 @@ export default function ArticleSection() {
           View All &rarr;
         </Link>
       </div>
-      
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {articles.map((article) => (
           <article key={article._id} className="bg-white dark:bg-slate-900 rounded-xl shadow-sm overflow-hidden border border-slate-200 dark:border-slate-800 flex flex-col group transition-colors">
             <div className="h-48 overflow-hidden bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-800 relative">
-              <img 
-                src={article.image} 
-                alt={article.title} 
+              <img
+                src={article.image}
+                alt={article.title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-in-out"
                 loading="lazy"
               />
@@ -47,8 +48,8 @@ export default function ArticleSection() {
                 {article.category}
               </span>
               <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-4 leading-tight flex-grow">
-                <Link 
-                  to={`/guides/${article.slug}`} 
+                <Link
+                  to={`/guides/${article.slug}`}
                   className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
                   {article.title}

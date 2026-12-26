@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { API_URL } from '../config/api';
 
 export default function Guides() {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/articles')
+    fetch(`${API_URL}/articles`)
       .then(res => res.json())
       .then(data => {
         if (Array.isArray(data)) setArticles(data);
@@ -56,4 +57,4 @@ export default function Guides() {
       )}
     </div>
   );
-} 
+}

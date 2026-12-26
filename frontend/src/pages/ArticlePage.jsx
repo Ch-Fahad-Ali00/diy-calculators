@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ChevronRight, Calendar, Clock } from 'lucide-react';
+import { API_URL } from '../config/api';
 
 export default function ArticlePage() {
   const { articleSlug } = useParams();
@@ -8,7 +9,7 @@ export default function ArticlePage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/articles/${articleSlug}`)
+    fetch(`${API_URL}/articles/${articleSlug}`)
       .then(res => res.ok ? res.json() : null)
       .then(data => {
         setArticle(data);

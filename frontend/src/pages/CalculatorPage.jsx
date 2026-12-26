@@ -1,3 +1,4 @@
+import { API_URL } from '../config/api';
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { 
@@ -67,7 +68,7 @@ export default function CalculatorPage() {
 
   // Fetch DB calculator override or custom calculator
   useEffect(() => {
-    fetch(`http://localhost:5000/api/calculators/${slug}`)
+    fetch(`${API_URL}/calculators/${slug}`)
       .then(res => res.ok ? res.json() : null)
       .then(data => { if (data) setDbOverride(data); })
       .catch(() => {});

@@ -3,17 +3,18 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { Search, Filter, ArrowUpDown, Calculator, ArrowRight } from 'lucide-react';
 import { masterCategories } from '../data/inventory';
 import { createSlug } from '../data/engine';
+import { API_URL } from '../config/api';
 
 export default function AllCalculators() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialSearch = searchParams.get('search') || '';
   const [searchTerm, setSearchTerm] = useState(initialSearch);
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const [sortBy, setSortBy] = useState('popular'); // 'popular' | 'az' | 'za'
+  const [sortBy, setSortBy] = useState('popular');
   const [dbCalculators, setDbCalculators] = useState([]);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/calculators')
+    fetch(`${API_URL}/calculators`)
       .then(res => res.ok ? res.json() : [])
       .then(data => { if (Array.isArray(data)) setDbCalculators(data); })
       .catch(() => {});
