@@ -1,18 +1,9 @@
-import React, { useState } from 'react';
-import { Search, Compass } from 'lucide-react';
-import { useNavigate, Link } from 'react-router-dom';
+import React from 'react';
+import { Compass } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import SearchDropdown from './SearchDropdown';
 
 export default function Hero() {
-  const [query, setQuery] = useState('');
-  const navigate = useNavigate();
-
-  const handleSearch = (e) => {
-    e.preventDefault();
-    if (query.trim()) {
-      navigate(`/calculators?search=${encodeURIComponent(query.trim())}`);
-    }
-  };
-
   return (
     <section className="bg-slate-900 dark:bg-slate-950 text-white py-20 px-4 text-center transition-colors">
       <div className="max-w-4xl mx-auto">
@@ -32,22 +23,10 @@ export default function Hero() {
           </Link>
         </div>
 
-        <form onSubmit={handleSearch} className="relative max-w-2xl mx-auto flex items-center">
-          <Search className="absolute left-4 text-slate-400 w-5 h-5" />
-          <input
-            type="text"
-            placeholder="Search for a calculator (e.g., Paint, Concrete)..."
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            className="w-full pl-12 pr-32 py-4 rounded-lg text-slate-900 dark:text-white bg-white dark:bg-slate-800 focus:outline-none focus:ring-4 focus:ring-amber-500/50 shadow-lg text-lg transition-colors border border-transparent dark:border-slate-700"
-          />
-          <button
-            type="submit"
-            className="absolute right-2 bg-blue-500 hover:bg-blue-600 cursor-pointer text-white font-semibold px-6 py-2 rounded-md transition-colors"
-          >
-            Search
-          </button>
-        </form>
+        <SearchDropdown
+          variant="hero"
+          placeholder="Search for a calculator (e.g., Paint, Concrete)..."
+        />
       </div>
     </section>
   );

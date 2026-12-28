@@ -32,7 +32,7 @@ export default function AdSense({ format = 'horizontal', className = '' }) {
     return () => window.removeEventListener('cookieConsentUpdated', handleConsentUpdate);
   }, []);
 
-  if (!enabled || !adConsent) return null;
+  if (!enabled) return null;
 
   const sizeClasses = {
     horizontal: 'h-24 md:h-32 w-full',
@@ -45,7 +45,7 @@ export default function AdSense({ format = 'horizontal', className = '' }) {
       <div className="text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-widest text-center mb-1">
         Advertisement
       </div>
-      {publisherId ? (
+      {publisherId && adConsent ? (
         <ins
           className="adsbygoogle block"
           data-ad-client={publisherId}
